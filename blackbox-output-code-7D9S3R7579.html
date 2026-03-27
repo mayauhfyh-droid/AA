@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Seydou Al-Kurdi Secondary School for Boys - Student Results Portal</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .school-logo {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #1e40af, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .school-subtitle {
+            color: #1e40af;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* ===== SEARCH SECTION ===== */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .search-title {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 20px 18px 50px;
+            font-size: 1.1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            font-size: 1.2rem;
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(30, 64, 175, 0.4);
+            background: linear-gradient(45deg, #1e3a8a, #1d4ed8);
+        }
+
+        /* ===== RESULTS SECTION ===== */
+        .results-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .results-header {
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 25px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .student-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .student-term {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .results-table {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 0 0 15px 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-collapse: collapse;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .results-table th {
+            background: linear-gradient(45deg, #f8fafc, #f1f5f9);
+            color: #1e40af;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .results-table tr:hover {
+            background: #f8fafc;
+            transform: scale(1.01);
+            transition: all 0.2s ease;
+        }
+
+        .grade-a { color: #059669; font-weight: 700; }
+        .grade-b { color: #d97706; font-weight: 700; }
+        .grade-c { color: #dc2626; font-weight: 700; }
+
+        /* ===== NOT FOUND MESSAGE ===== */
+        .not-found {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            color: #dc2626;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .not-found i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+
+            .school-logo {
+                font-size: 2.2rem;
+            }
+
+            .search-container {
+                padding: 30px 20px;
+                margin-bottom: 20px;
+            }
+
+            .search-title {
+                font-size: 1.5rem;
+            }
+
+            .results-table {
+                font-size: 0.9rem;
+            }
+
+            .results-table th,
+            .results-table td {
+                padding: 12px 10px;
+            }
+
+            .student-name {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-logo {
+                font-size: 1.8rem;
+            }
+
+            .search-input,
+            .search-btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <header class="header fade-in-up">
+        <h1 class="school-logo">Ali Seydou Al-Kurdi Secondary School for Boys</h1>
+        <p class="school-subtitle">Excellence in Education • Building Future Leaders</p>
+    </header>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-container fade-in-up">
+        <h2 class="search-title">Student Results Portal</h2>
+        <div class="search-box">
+            <i class="search-icon">🔍</i>
+            <input type="text" class="search-input" id="studentName" placeholder="Enter student full name (e.g., Ayad Ashraf)" autocomplete="off">
+        </div>
+        <button class="search-btn" onclick="searchStudent()">
+            <strong>Search Results</strong>
+        </button>
+    </section>
+
+    <!-- RESULTS CONTAINER -->
+    <section id="resultsSection" class="results-container"></section>
+
+    <!-- NOT FOUND MESSAGE -->
+    <div id="notFoundMsg" class="not-found">
+        <i>❌</i>
+        <div>Student Not Found</div>
+        <small>Please check the name and try again</small>
+    </div>
+
+    <script>
+        // ===== STUDENT DATA ARRAY =====
+        // 📝 ADD/EDIT STUDENTS HERE - Very Easy to Modify!
+        // Format: { name: "Full Name", term: "Term X", subjects: [{name, fullMark, studentMark, grade}] }
+        const studentData = [
+            {
+                name: "AYHAM ALBSOME",
+                term: "First Term 2026",
+                subjects: [
+                    { name: "Mathematics", fullMark: 100, studentMark: 92, grade: "A" },
+                    { name: "Physics", fullMark: 100, studentMark: 88, grade: "A" },
+                    { name: "Chemistry", fullMark: 100, studentMark: 99, grade: "A-" },
+                    { name: "Biology", fullMark: 100, studentMark: 90, grade: "A" },
+                    { name: "English", fullMark: 100, studentMark: 87, grade: "A-" }
+                ]
+            },
+            {
+                name: "AMJAD ZAWANEH",
+                term: "First Term 2026",
+                subjects: [
+                    { name: "Mathematics", fullMark: 100, studentMark: 91, grade: "B+" },
+                    { name: "Physics", fullMark: 100, studentMark: 82, grade: "B" },
+                    { name: "Chemistry", fullMark: 100, studentMark: 83, grade: "B" },
+                    { name: "Biology", fullMark: 100, studentMark: 80, grade: "B" },
+                    { name: "English", fullMark: 100, studentMark: 84, grade: "B+" }
+                ]
+            },
+            {
+                name: "WASEM NASER",
+                term: "First Term 2026",
+                subjects: [
+                    { name: "Mathematics", fullMark: 100, studentMark: 95, grade: "A+" },
+                    { name: "Physics", fullMark: 100, studentMark: 91, grade: "A" },
+                    { name: "Chemistry", fullMark: 100, studentMark: 89, grade: "A" },
+                    { name: "Biology", fullMark: 100, studentMark: 93, grade: "A" },
+                    { name: "English", fullMark: 100, studentMark: 88, grade: "A-" }
+                ]
+            },
+            {
+                name: "AHMAD RAGD",
+                term: "First Term 2026",
+                subjects: [
+                    { name: "Mathematics", fullMark: 100, studentMark: 72, grade: "C+" },
+                    { name: "Physics", fullMark: 100, studentMark: 68, grade: "C" },
+                    { name: "Chemistry", fullMark: 100, studentMark: 75, grade: "B-" },
+                    { name: "Biology", fullMark: 100, studentMark: 70, grade: "C+" },
+                    { name: "English", fullMark: 100, studentMark: 79, grade: "B-" }
+                ]
+            }
+        ];
+
+        // ===== MAIN SEARCH FUNCTION =====
+        function searchStudent() {
+            const searchInput = document.getElementById('studentName');
+            const name = searchInput.value.trim().toLowerCase();
+            const resultsSection = document.getElementById('resultsSection');
+            const notFoundMsg = document.getElementById('notFoundMsg');
+
+            // Clear previous results
+            resultsSection.style.display = 'none';
+            resultsSection.innerHTML = '';
+            notFoundMsg.style.display = 'none';
+
+            if (!name) {
+                alert('Please enter a student name');
+                return;
+            }
+
+            // Search for student (case-insensitive)
+            const student = studentData.find(s => s.name.toLowerCase() === name);
+            
+            if (student) {
+                displayResults(student);
+            } else {
+                notFoundMsg.style.display = 'block';
+                notFoundMsg.classList.add('fade-in-up');
+            }
+        }
+
+        // ===== DISPLAY RESULTS FUNCTION =====
+        function displayResults(student) {
+            const resultsSection = document.getElementById('resultsSection');
+            
+            let totalMarks = 0;
+            let totalFullMarks = 0;
+
+            // Calculate totals
+            student.subjects.forEach(subject => {
+                totalMarks += subject.studentMark;
+                totalFullMarks += subject.fullMark;
+            });
+
+            const average = ((totalMarks / totalFullMarks) * 100).toFixed(1);
+
+            // Create results HTML
+            resultsSection.innerHTML = `
+                <div class="results-header fade-in-up">
+                    <div class="student-name">${student.name}</div>
+                    <div class="student-term">${student.term} | Average: ${average}%</div>
+                </div>
+                <table class="results-table fade-in-up">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Full Mark</th>
+                            <th>Student Mark</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${student.subjects.map(subject => `
+                            <tr>
+                                <td><strong>${subject.name}</strong></td>
+                                <td>${subject.fullMark}</td>
+                                <td>${subject.studentMark}</td>
+                                <td class="grade-${subject.grade.toLowerCase().replace('+', 'p').replace('-', 'm')}">${subject.grade}</td>
+                            </tr>
+                        `).join('')}
+                        <tr style="background: linear-gradient(45deg, #f3f4f6, #e5e7eb); font-weight: 700;">
+                            <td><strong>Total</strong></td>
+                            <td>${totalFullMarks}</td>
+                            <td>${totalMarks}</td>
+                            <td><strong>${average}%</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== ENTER KEY SUPPORT =====
+        document.getElementById('studentName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchStudent();
+            }
+        });
+
+        // ===== INPUT ENHANCEMENT =====
+        document.getElementById('studentName').addEventListener('input', function() {
+            this.style.borderColor = '#e5e7eb';
+        });
+    </script>
+</body>
+</html>
